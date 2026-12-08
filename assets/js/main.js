@@ -1461,6 +1461,259 @@ document.addEventListener("DOMContentLoaded", () => {
 
 });
 
+/* ==========================================
+   SUCREMELLY PLUSH — TOUCH A LITTLE HAPPINESS
+========================================== */
+
+(function () {
+
+  function initSucrePlushHearts() {
+
+    const section = document.querySelector(
+      "#sucre-plush-answer"
+    );
+
+    if (!section) return;
+
+    const glow = section.querySelector(
+      ".esy-sucre-plush-answer-glow"
+    );
+
+    const particles = section.querySelector(
+      ".esy-sucre-plush-answer-particles"
+    );
+
+    const hearts = section.querySelectorAll(
+      ".esy-sucre-plush-heart"
+    );
+
+    if (!glow || !particles || !hearts.length) return;
+
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    );
+
+    let glowTimer;
+
+    /* CHARACTER PALETTES */
+
+    const palettes = {
+
+      sweetnie: {
+
+        glow1: "rgba(214, 232, 255, 0.14)",
+        glow2: "rgba(255, 232, 167, 0.14)",
+
+        colors: [
+          "#D6E8FF",
+          "#FFE8A7"
+        ]
+
+      },
+
+      kingste: {
+
+        glow1: "rgba(207, 234, 214, 0.13)",
+        glow2: "rgba(207, 234, 214, 0.13)",
+
+        colors: [
+          "#CFEAD6"
+        ]
+
+      },
+
+      melloboller: {
+
+        glow1: "rgba(250, 212, 225, 0.13)",
+        glow2: "rgba(250, 212, 225, 0.13)",
+
+        colors: [
+          "#FAD4E1"
+        ]
+
+      }
+
+    };
+
+    /* CREATE FLOATING HEARTS */
+
+    function createParticles(x, y, colors) {
+
+      if (reducedMotion.matches) return;
+
+      const count = 5;
+
+      for (let i = 0; i < count; i++) {
+
+        const heart = document.createElement("span");
+
+        heart.className = "esy-sucre-plush-particle";
+        heart.innerHTML = '<i class="bi bi-heart-fill"></i>';
+
+        const color = colors[i % colors.length];
+
+        const size = 8 + Math.random() * 6;
+        const moveX = (i - 2) * 22;
+        const moveY = 55 + Math.random() * 55;
+        const rotation = -15 + Math.random() * 30;
+        const duration = 1.6 + Math.random() * 0.6;
+
+        heart.style.left = `${x}px`;
+        heart.style.top = `${y}px`;
+
+        heart.style.setProperty(
+          "--heart-color",
+          color
+        );
+
+        heart.style.setProperty(
+          "--heart-size",
+          `${size}px`
+        );
+
+        heart.style.setProperty(
+          "--heart-x",
+          `${moveX}px`
+        );
+
+        heart.style.setProperty(
+          "--heart-y",
+          `${moveY}px`
+        );
+
+        heart.style.setProperty(
+          "--heart-rotation",
+          `${rotation}deg`
+        );
+
+        heart.style.setProperty(
+          "--heart-duration",
+          `${duration}s`
+        );
+
+        particles.appendChild(heart);
+
+        heart.addEventListener(
+          "animationend",
+          function () {
+            heart.remove();
+          },
+          { once: true }
+        );
+
+        /* FALLBACK CLEANUP */
+
+        window.setTimeout(function () {
+          heart.remove();
+        }, 2500);
+
+      }
+
+    }
+
+    /* HEART CLICK */
+
+    hearts.forEach(function (button) {
+
+      button.addEventListener("click", function () {
+
+        const character = button.dataset.mellami;
+        const palette = palettes[character];
+
+        if (!palette) return;
+
+        const sectionRect = section.getBoundingClientRect();
+        const buttonRect = button.getBoundingClientRect();
+
+        const x =
+          buttonRect.left -
+          sectionRect.left +
+          buttonRect.width / 2;
+
+        const y =
+          buttonRect.top -
+          sectionRect.top +
+          buttonRect.height / 2;
+
+        /* STOP PREVIOUS LIGHT TIMER */
+
+        window.clearTimeout(glowTimer);
+
+        /* UPDATE LIGHT POSITION */
+
+        glow.style.setProperty(
+          "--glow-x1",
+          `${x - 45}px`
+        );
+
+        glow.style.setProperty(
+          "--glow-x2",
+          `${x + 45}px`
+        );
+
+        glow.style.setProperty(
+          "--glow-y",
+          `${y}px`
+        );
+
+        /* UPDATE CHARACTER COLORS */
+
+        glow.style.setProperty(
+          "--glow-color1",
+          palette.glow1
+        );
+
+        glow.style.setProperty(
+          "--glow-color2",
+          palette.glow2
+        );
+
+        /* SHOW WARM LIGHT */
+
+        glow.classList.add("is-active");
+
+        /* REMOVE PREVIOUS PARTICLES */
+
+        particles.replaceChildren();
+
+        /* CREATE LITTLE HEARTS */
+
+        createParticles(
+          x,
+          y,
+          palette.colors
+        );
+
+        /* SOFT FADE OUT */
+
+        glowTimer = window.setTimeout(function () {
+
+          glow.classList.remove("is-active");
+
+        }, 2800);
+
+      });
+
+    });
+
+  }
+
+  /* INITIALIZE */
+
+  if (document.readyState === "loading") {
+
+    document.addEventListener(
+      "DOMContentLoaded",
+      initSucrePlushHearts
+    );
+
+  } else {
+
+    initSucrePlushHearts();
+
+  }
+
+})();
 
 
 
