@@ -253,7 +253,6 @@
                 </div>
 
             </section>
-
                          
 
             <!-- SUCREMELLY — LITTLE STORYBOOK -->
@@ -289,52 +288,52 @@
 
                         <button type="button" class="esy-sucre-storybook-cover" data-book="melloboller" style="--book-color:#FAD4E1">
                             <span class="esy-sucre-storybook-cover-top">
-                            SUCREMELLY LITTLE STORIES
+                                SUCREMELLY LITTLE STORIES
                             </span>
+
                             <span class="esy-sucre-storybook-cover-art">
-                                <span>✦</span>
-                                <span class="esy-sucre-storybook-art-placeholder">
-                                    ILLUSTRATION
-                                </span>
+                                <img src="../assets/img/portfolio/Sucremelly/characterStory/SD_Melloboller.png" alt="" loading="lazy">
                             </span>
-                                <strong>내 손을 잡아!</strong>
-                                <small>MELLOBOLLER'S STORY</small>
+
+                            <strong>내 손을 잡아!</strong>
+                            <small>MELLOBOLLER'S STORY</small>
+
                             <span class="esy-sucre-storybook-cover-bottom">
-                            VOL. 01
+                                VOL. 01
                             </span>
                         </button>
 
-                        <button type="button"  class="esy-sucre-storybook-cover" data-book="kingste" style="--book-color:#CFEAD6">
+                        <button type="button" class="esy-sucre-storybook-cover" data-book="kingste" style="--book-color:#CFEAD6">
                             <span class="esy-sucre-storybook-cover-top">
-                            SUCREMELLY LITTLE STORIES
+                                SUCREMELLY LITTLE STORIES
                             </span>
+
                             <span class="esy-sucre-storybook-cover-art">
-                                <span>✧</span>
-                                <span class="esy-sucre-storybook-art-placeholder">
-                                    ILLUSTRATION
-                                </span>
+                                <img src="../assets/img/portfolio/Sucremelly/characterStory/SD_Kingste.png" alt="" loading="lazy">
                             </span>
-                                <strong>오늘은 얌전하군..</strong>
-                                <small>KINGSTE'S STORY</small>
+
+                            <strong>오늘은 얌전하군..</strong>
+                            <small>KINGSTE'S STORY</small>
+
                             <span class="esy-sucre-storybook-cover-bottom">
-                            VOL. 02
+                                VOL. 02
                             </span>
                         </button>
 
                         <button type="button" class="esy-sucre-storybook-cover" data-book="sweetnie" style="--book-color:#D6E8FF">
                             <span class="esy-sucre-storybook-cover-top">
-                            SUCREMELLY LITTLE STORIES
+                                SUCREMELLY LITTLE STORIES
                             </span>
+
                             <span class="esy-sucre-storybook-cover-art">
-                               <span>♡</span>
-                                <span class="esy-sucre-storybook-art-placeholder">
-                                    ILLUSTRATION
-                                </span> 
+                                <img src="../assets/img/portfolio/Sucremelly/characterStory/SD_Sweetnie.png" alt="" loading="lazy">
                             </span>
-                                <strong>언제나 고마워!</strong>
-                                <small>SWEETNIE'S STORY</small>
+
+                            <strong>언제나 고마워!</strong>
+                            <small>SWEETNIE'S STORY</small>
+
                             <span class="esy-sucre-storybook-cover-bottom">
-                            VOL. 03
+                                VOL. 03
                             </span>
                         </button>
 
@@ -568,7 +567,6 @@
                 </div>
             </section>
 
-
             <!-- SUCREMELLY — CHARACTER DESIGN LAB -->
             <section id="sucre-character-design-lab" class="esy-sucre-lab">
 
@@ -801,8 +799,6 @@
                 </div>
 
             </section>
-
-
  
             <!-- SUCREMELLY — EXPLORE BRANDING -->
             <section id="sucre-character-explore"
@@ -878,7 +874,6 @@
                 
                 </div>
             </section>
-
             
             <!-- SUCREMELLY - WELL, I THINK... -->
             <section id="sucre-character-ending"
@@ -937,8 +932,6 @@
                 </div>
 
             </section>
-
-
 
 
         </main>
@@ -1186,423 +1179,461 @@
 
         </script>
 
-        <!-- SUCREMELLY — LITTLE STORYBOOK INTERACTION -->
-        <script>
-            document.addEventListener("DOMContentLoaded", () => {
-                const section = document.querySelector(
-                    ".esy-sucre-storybook"
+    <!-- SUCREMELLY — LITTLE STORYBOOK INTERACTION -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const section = document.querySelector(
+                ".esy-sucre-storybook"
+            );
+
+            if (!section) return;
+
+            const imagePath = "../assets/img/portfolio/Sucremelly/characterStory/";
+
+            const books = {
+                melloboller: {
+                    title: "내 손을 잡아!",
+                    accent: "#FAD4E1",
+                    pages: [
+                        {
+                            title: "내 손을 잡아!",
+                            text: "MELLOBOLLER'S STORY",
+                            image: imagePath + "M01.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "지나가는 길에 스위트니가\n" +
+                                "작업실 문에 붙어 있는 걸 보았다.\n\n" +
+                                "‘또 무슨 일이지?’",
+                            image: imagePath + "M02.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "“스위트니! 뭘 그렇게 봐?”\n\n" +
+                                "뒤에서 살짝 밖을 보며 말을 거니\n" +
+                                "스위트니는 깜짝 놀랐다.\n\n" +
+                                "“아! 아아!! 멜로볼러!!\n" +
+                                "휴우... 아니... 아냐.. 아무것도...”",
+                            image: imagePath + "M03.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "밖에는 푸딩을 파는 트럭이 와 있었다.\n\n" +
+                                "“스위트니!!! 나 푸딩 먹고 싶은데\n" +
+                                "오늘 바쁘니까 내 건 없겠지??\n" +
+                                "우리 푸딩 하나 사 먹을까???”",
+                            image: imagePath + "M04.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "“나.. 오늘... 해야 할 게...”\n\n" +
+                                "“엄청 오래 걸리는 것도 아니잖아!!\n" +
+                                "얼른 안 오면 안 사줄 거다??!!!!”\n\n" +
+                                "오늘도 스위트니의 손을\n" +
+                                "먼저 잡아챈 건 나.",
+                            image: imagePath + "M05.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "나는 오늘도 스위트니에게\n" +
+                                "손을 내민다!\n\n" +
+                                "괜찮아, 내 손을 잡아도!\n" +
+                                "언제나 맞잡아 줄게!!",
+                            image: imagePath + "M06.png"
+                        }
+                    ]
+                },
+
+                kingste: {
+                    title: "오늘은 얌전하군..",
+                    accent: "#CFEAD6",
+                    pages: [
+                        {
+                            title: "오늘은 얌전하군..",
+                            text: "KINGSTE'S STORY",
+                            image: imagePath + "K01.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "오늘은 얌전하군..\n\n" +
+                                "아침부터 카페 앞에서\n" +
+                                "고져슈의 한숨 섞인 목소리가 들려왔다.\n\n" +
+                                "말하지 않아도 범인을 안다...",
+                            image: imagePath + "K02.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "문을 열고 들어가며\n" +
+                                "익숙하게 종이들을 줍는다.\n\n" +
+                                "“고져슈, 홀 먼저 준비해..”",
+                            image: imagePath + "K03.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "종이를 주우며\n" +
+                                "나의 안락한 티룸까지 들어간다.\n\n" +
+                                "‘어?? 오늘은 5분도 안 걸렸어...\n" +
+                                "무슨 일이지??’",
+                            image: imagePath + "K04.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "“고져슈 혹시 어제 무슨 일 있었어?”\n\n" +
+                                "“아니이~ 아무 일도 없었는데에~??”\n\n" +
+                                "“이상해... 오늘 5분도 안 걸렸어...\n" +
+                                "오늘 너무 얌전해...”",
+                            image: imagePath + "K05.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "티룸 안의 작고 안락한 우리의 아지트.\n\n" +
+                                "‘역시.. 얌전한 이유가 있었군..’\n\n",
+                            image: imagePath + "K06.png"
+                        }
+                    ]
+                },
+
+                sweetnie: {
+                    title: "언제나 고마워!",
+                    accent: "#D6E8FF",
+                    pages: [
+                        {
+                            title: "언제나 고마워!",
+                            text: "SWEETNIE'S STORY",
+                            image: imagePath + "S01.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "쨍그랑!\n\n" +
+                                "‘아... 오늘도 저질렀다....’\n" +
+                                "‘나는 매번 왜 이럴까??’\n\n" +
+                                "“고져슈.. 미안해..”",
+                            image: imagePath + "S02.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "울먹이며 깨진 접시를 치우려\n" +
+                                "손을 뻗은 순간.\n\n" +
+                                "“손 조심해. 다친다.”\n\n" +
+                                "익숙한 손이 나타난다.",
+                            image: imagePath + "S03.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "“킹스테... 내가...”\n\n" +
+                                "울먹이는 나에게\n" +
+                                "옆에서 조용히 다가온 온기.\n\n" +
+                                "“괜찮아. 접시는 많으니까.”\n" +
+                                "“응... 미안... 고마워...”",
+                            image: imagePath + "S04.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "“스위트니이?? 오늘도 저질렀니이??”\n\n" +
+                                "“미안해.. 고져슈..”\n\n" +
+                                "“에휴.. 어차피 이거 다 너네 돈이야아..\n" +
+                                "나는 내 월급만 잘 주면 된다구우~”",
+                            image: imagePath + "S05.png"
+                        },
+                        {
+                            title: "",
+                            text:
+                                "“훗! 고져슈 월급 정도면\n" +
+                                "멜로볼러님이 이틀만 일하면 되겠네!?\n" +
+                                "걱정 마 스위트니! 후훗”\n\n" +
+                                "“고마워.. 모두들..”",
+                            image: imagePath + "S06.png"
+                        }
+                    ]
+                }
+            };
+
+
+            const reader = section.querySelector(
+                "#esy-sucre-storybook-reader"
+            );
+
+            const bookElement = section.querySelector(
+                "#esy-sucre-storybook-book"
+            );
+
+            const title = section.querySelector(
+                "#esy-sucre-storybook-title"
+            );
+
+            const textElement = section.querySelector(
+                "#esy-sucre-storybook-text"
+            );
+
+            const chapter = section.querySelector(
+                "#esy-sucre-storybook-chapter"
+            );
+
+            const pageNumber = section.querySelector(
+                "#esy-sucre-storybook-page-number"
+            );
+
+            const image = section.querySelector(
+                "#esy-sucre-storybook-image"
+            );
+
+            const placeholder = section.querySelector(
+                "#esy-sucre-storybook-placeholder"
+            );
+
+            const progress = section.querySelector(
+                "#esy-sucre-storybook-progress"
+            );
+
+            const prevButton = section.querySelector(
+                "#esy-sucre-storybook-prev"
+            );
+
+            const nextButton = section.querySelector(
+                "#esy-sucre-storybook-next"
+            );
+
+            const closeButton = section.querySelector(
+                ".esy-sucre-storybook-close"
+            );
+
+            const covers = [
+                ...section.querySelectorAll(
+                    ".esy-sucre-storybook-cover"
+                )
+            ];
+
+
+            let currentBook = null;
+            let currentPage = 0;
+            let isTurning = false;
+            let turnTimer = null;
+
+            const reduceMotion = window.matchMedia(
+                "(prefers-reduced-motion: reduce)"
+            );
+
+
+            // IMAGE LOADING
+
+            image.addEventListener("load", () => {
+                image.hidden = false;
+                placeholder.hidden = true;
+            });
+
+            image.addEventListener("error", () => {
+                image.hidden = true;
+                placeholder.hidden = false;
+            });
+
+
+            // RENDER PAGE
+
+            function renderPage() {
+                if (!currentBook) return;
+
+                const book = books[currentBook];
+                const page = book.pages[currentPage];
+
+                section.style.setProperty(
+                    "--story-accent",
+                    book.accent
                 );
 
-                if (!section) return;
+                title.textContent = page.title;
+                textElement.textContent = page.text;
 
-                const books = {
-                    melloboller: {
-                        title: "내 손을 잡아!",
-                        accent: "#FAD4E1",
-                        pages: [
-                            {
-                                title: "내 손을 잡아!",
-                                text: "MELLOBOLLER'S STORY",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "지나가는 길에 스위트니가\n" +
-                                    "작업실 문에 붙어 있는 걸 보았다.\n\n" +
-                                    "‘또 무슨 일이지?’",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "“스위트니! 뭘 그렇게 봐?”\n\n" +
-                                    "뒤에서 살짝 밖을 보며 말을 거니\n" +
-                                    "스위트니는 깜짝 놀랐다.\n\n" +
-                                    "“아! 아아!! 멜로볼러!!\n" +
-                                    "휴우... 아니... 아냐.. 아무것도...”",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "밖에는 푸딩을 파는 트럭이 와 있었다.\n\n" +
-                                    "“스위트니!!! 나 푸딩 먹고 싶은데\n" +
-                                    "오늘 바쁘니까 내 건 없겠지??\n" +
-                                    "우리 푸딩 하나 사 먹을까???”",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "“나.. 오늘... 해야 할 게...”\n\n" +
-                                    "“엄청 오래 걸리는 것도 아니잖아!!\n" +
-                                    "얼른 안 오면 안 사줄 거다??!!!!”\n\n" +
-                                    "오늘도 스위트니의 손을\n" +
-                                    "먼저 잡아챈 건 나.",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "나는 오늘도 스위트니에게\n" +
-                                    "손을 내민다!\n\n" +
-                                    "괜찮아, 내 손을 잡아도!\n" +
-                                    "언제나 맞잡아 줄게!!",
-                                image: ""
-                            }
-                        ]
-                    },
+                chapter.textContent =
+                    `CHAPTER ${String(currentPage + 1).padStart(2, "0")}`;
 
-                    kingste: {
-                        title: "오늘은 얌전하군..",
-                        accent: "#CFEAD6",
-                        pages: [
-                            {
-                                title: "오늘은 얌전하군..",
-                                text: "KINGSTE'S STORY",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "오늘은 얌전하군..\n\n" +
-                                    "아침부터 카페 앞에서\n" +
-                                    "고져슈의 한숨 섞인 목소리가 들려왔다.\n\n" +
-                                    "말하지 않아도 범인을 안다...",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "문을 열고 들어가며\n" +
-                                    "익숙하게 종이들을 줍는다.\n\n" +
-                                    "“고져슈, 홀 먼저 준비해..”",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "종이를 주우며\n" +
-                                    "나의 안락한 티룸까지 들어간다.\n\n" +
-                                    "‘어?? 오늘은 5분도 안 걸렸어...\n" +
-                                    "무슨 일이지??’",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "“고져슈 혹시 어제 무슨 일 있었어?”\n\n" +
-                                    "“아니이~ 아무 일도 없었는데에~??”\n\n" +
-                                    "“이상해... 오늘 5분도 안 걸렸어...\n" +
-                                    "오늘 너무 얌전해...”",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "티룸 안의 작고 안락한 우리의 아지트.\n\n" +
-                                    "‘역시.. 얌전한 이유가 있었군..’\n\n"
-                                    ,
-                                image: ""
-                            }
-                        ]
-                    },
+                pageNumber.textContent =
+                    `${String(currentPage + 1).padStart(2, "0")} / ` +
+                    `${String(book.pages.length).padStart(2, "0")}`;
 
-                    sweetnie: {
-                        title: "언제나 고마워!",
-                        accent: "#D6E8FF",
-                        pages: [
-                            {
-                                title: "언제나 고마워!",
-                                text: "SWEETNIE'S STORY",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "쨍그랑!\n\n" +
-                                    "‘아... 오늘도 저질렀다....’\n" +
-                                    "‘나는 매번 왜 이럴까??’\n\n" +
-                                    "“고져슈.. 미안해..”",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "울먹이며 깨진 접시를 치우려\n" +
-                                    "손을 뻗은 순간.\n\n" +
-                                    "“손 조심해. 다친다.”\n\n" +
-                                    "익숙한 손이 나타난다.",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "“킹스테... 내가...”\n\n" +
-                                    "울먹이는 나에게\n" +
-                                    "옆에서 조용히 다가온 온기.\n\n" +
-                                    "“괜찮아. 접시는 많으니까.”\n" +
-                                    "“응... 미안... 고마워...”",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "“스위트니이?? 오늘도 저질렀니이??”\n\n" +
-                                    "“미안해.. 고져슈..”\n\n" +
-                                    "“에휴.. 어차피 이거 다 너네 돈이야아..\n" +
-                                    "나는 내 월급만 잘 주면 된다구우~”",
-                                image: ""
-                            },
-                            {
-                                title: "",
-                                text:
-                                    "“훗! 고져슈 월급 정도면\n" +
-                                    "멜로볼러님이 이틀만 일하면 되겠네!?\n" +
-                                    "걱정 마 스위트니! 후훗”\n\n" +
-                                    "“고마워.. 모두들..”",
-                                image: ""
-                            }
-                        ]
-                    }
-                };
+                if (page.image) {
+                    image.hidden = true;
+                    placeholder.hidden = false;
 
-                const reader = section.querySelector(
-                    "#esy-sucre-storybook-reader"
-                );
+                    image.src = page.image;
 
-                const bookElement = section.querySelector(
-                    "#esy-sucre-storybook-book"
-                );
-
-                const title = section.querySelector(
-                    "#esy-sucre-storybook-title"
-                );
-
-                const textElement = section.querySelector(
-                    "#esy-sucre-storybook-text"
-                );
-
-                const chapter = section.querySelector(
-                    "#esy-sucre-storybook-chapter"
-                );
-
-                const pageNumber = section.querySelector(
-                    "#esy-sucre-storybook-page-number"
-                );
-
-                const image = section.querySelector(
-                    "#esy-sucre-storybook-image"
-                );
-
-                const placeholder = section.querySelector(
-                    "#esy-sucre-storybook-placeholder"
-                );
-
-                const progress = section.querySelector(
-                    "#esy-sucre-storybook-progress"
-                );
-
-                const prevButton = section.querySelector(
-                    "#esy-sucre-storybook-prev"
-                );
-
-                const nextButton = section.querySelector(
-                    "#esy-sucre-storybook-next"
-                );
-
-                const closeButton = section.querySelector(
-                    ".esy-sucre-storybook-close"
-                );
-
-                const covers = [
-                    ...section.querySelectorAll(
-                        ".esy-sucre-storybook-cover"
-                    )
-                ];
-
-                let currentBook = null;
-                let currentPage = 0;
-                let isTurning = false;
-                let turnTimer = null;
-
-                const reduceMotion = window.matchMedia(
-                    "(prefers-reduced-motion: reduce)"
-                );
-
-                function renderPage() {
-                    if (!currentBook) return;
-
-                    const book = books[currentBook];
-                    const page = book.pages[currentPage];
-
-                    section.style.setProperty(
-                        "--story-accent",
-                        book.accent
-                    );
-
-                    title.textContent = page.title;
-                    textElement.textContent = page.text;
-
-                    chapter.textContent =
-                        `CHAPTER ${String(currentPage + 1).padStart(2, "0")}`;
-
-                    pageNumber.textContent =
-                        `${String(currentPage + 1).padStart(2, "0")} / ` +
-                        `${String(book.pages.length).padStart(2, "0")}`;
-
-                    if (page.image) {
-                        image.src = page.image;
+                    if (image.complete && image.naturalWidth > 0) {
                         image.hidden = false;
                         placeholder.hidden = true;
-                    } else {
-                        image.removeAttribute("src");
-                        image.hidden = true;
-                        placeholder.hidden = false;
                     }
-
-                    progress.innerHTML = "";
-
-                    book.pages.forEach((item, index) => {
-                        const dot = document.createElement("button");
-
-                        dot.type = "button";
-                        dot.className = "esy-sucre-storybook-progress-dot";
-
-                        dot.setAttribute(
-                            "aria-label",
-                            `${index + 1}페이지로 이동`
-                        );
-
-                        if (index === currentPage) {
-                            dot.classList.add("is-active");
-                            dot.setAttribute("aria-current", "page");
-                        }
-
-                        dot.addEventListener("click", () => {
-                            turnPage(index);
-                        });
-
-                        progress.appendChild(dot);
-                    });
-
-                    prevButton.disabled = currentPage === 0;
-                    nextButton.disabled =
-                        currentPage === book.pages.length - 1;
+                } else {
+                    image.removeAttribute("src");
+                    image.hidden = true;
+                    placeholder.hidden = false;
                 }
 
-                function openBook(key) {
-                    if (!books[key]) return;
+                progress.innerHTML = "";
 
-                    clearTimeout(turnTimer);
-                    isTurning = false;
+                book.pages.forEach((item, index) => {
+                    const dot = document.createElement("button");
 
-                    bookElement.classList.remove(
-                        "is-turning-next",
-                        "is-turning-prev"
+                    dot.type = "button";
+                    dot.className = "esy-sucre-storybook-progress-dot";
+
+                    dot.setAttribute(
+                        "aria-label",
+                        `${index + 1}페이지로 이동`
                     );
 
-                    currentBook = key;
-                    currentPage = 0;
+                    if (index === currentPage) {
+                        dot.classList.add("is-active");
+                        dot.setAttribute("aria-current", "page");
+                    }
 
-                    reader.hidden = false;
+                    dot.addEventListener("click", () => {
+                        turnPage(index);
+                    });
+
+                    progress.appendChild(dot);
+                });
+
+                prevButton.disabled = currentPage === 0;
+                nextButton.disabled =
+                    currentPage === book.pages.length - 1;
+            }
+
+
+            // OPEN BOOK
+
+            function openBook(key) {
+                if (!books[key]) return;
+
+                clearTimeout(turnTimer);
+                isTurning = false;
+
+                bookElement.classList.remove(
+                    "is-turning-next",
+                    "is-turning-prev"
+                );
+
+                currentBook = key;
+                currentPage = 0;
+
+                reader.hidden = false;
+                renderPage();
+
+                reader.scrollIntoView({
+                    behavior: reduceMotion.matches ? "instant" : "smooth",
+                    block: "start"
+                });
+            }
+
+
+            // PAGE TURN
+
+            function turnPage(index) {
+                if (!currentBook || isTurning) return;
+
+                const book = books[currentBook];
+
+                if (index < 0 || index >= book.pages.length) {
+                    return;
+                }
+
+                if (index === currentPage) return;
+
+                if (reduceMotion.matches) {
+                    currentPage = index;
+                    renderPage();
+                    return;
+                }
+
+                isTurning = true;
+
+                const direction =
+                    index > currentPage
+                        ? "is-turning-next"
+                        : "is-turning-prev";
+
+                bookElement.classList.remove(
+                    "is-turning-next",
+                    "is-turning-prev"
+                );
+
+                void bookElement.offsetWidth;
+
+                bookElement.classList.add(direction);
+
+                turnTimer = setTimeout(() => {
+                    currentPage = index;
                     renderPage();
 
-                    reader.scrollIntoView({
-                        behavior: reduceMotion.matches ? "instant" : "smooth",
-                        block: "start"
-                    });
-                }
-
-                function turnPage(index) {
-                    if (!currentBook || isTurning) return;
-
-                    const book = books[currentBook];
-
-                    if (index < 0 || index >= book.pages.length) {
-                        return;
-                    }
-
-                    if (index === currentPage) return;
-
-                    if (reduceMotion.matches) {
-                        currentPage = index;
-                        renderPage();
-                        return;
-                    }
-
-                    isTurning = true;
-
-                    const direction =
-                        index > currentPage
-                            ? "is-turning-next"
-                            : "is-turning-prev";
-
-                    bookElement.classList.remove(
-                        "is-turning-next",
-                        "is-turning-prev"
-                    );
-
-                    void bookElement.offsetWidth;
-
-                    bookElement.classList.add(direction);
-
-                    turnTimer = setTimeout(() => {
-                        currentPage = index;
-                        renderPage();
-
-                        bookElement.classList.remove(direction);
-                        isTurning = false;
-                    }, 360);
-                }
-
-                covers.forEach((cover) => {
-                    cover.addEventListener("click", () => {
-                        openBook(cover.dataset.book);
-                    });
-                });
-
-                prevButton.addEventListener("click", () => {
-                    turnPage(currentPage - 1);
-                });
-
-                nextButton.addEventListener("click", () => {
-                    turnPage(currentPage + 1);
-                });
-
-                closeButton.addEventListener("click", () => {
-                    clearTimeout(turnTimer);
-
-                    reader.hidden = true;
-                    bookElement.classList.remove(
-                        "is-turning-next",
-                        "is-turning-prev"
-                    );
-
+                    bookElement.classList.remove(direction);
                     isTurning = false;
-                    currentBook = null;
-                });
+                }, 360);
+            }
 
-                document.addEventListener("keydown", (event) => {
-                    if (reader.hidden || !currentBook) return;
 
-                    if (event.key === "Escape") {
-                        closeButton.click();
-                    }
+            // READER CONTROLS
 
-                    if (event.key === "ArrowRight") {
-                        event.preventDefault();
-                        turnPage(currentPage + 1);
-                    }
-
-                    if (event.key === "ArrowLeft") {
-                        event.preventDefault();
-                        turnPage(currentPage - 1);
-                    }
+            covers.forEach((cover) => {
+                cover.addEventListener("click", () => {
+                    openBook(cover.dataset.book);
                 });
             });
-        </script>
+
+            prevButton.addEventListener("click", () => {
+                turnPage(currentPage - 1);
+            });
+
+            nextButton.addEventListener("click", () => {
+                turnPage(currentPage + 1);
+            });
+
+            closeButton.addEventListener("click", () => {
+                clearTimeout(turnTimer);
+
+                reader.hidden = true;
+
+                bookElement.classList.remove(
+                    "is-turning-next",
+                    "is-turning-prev"
+                );
+
+                isTurning = false;
+                currentBook = null;
+            });
+
+
+            // KEYBOARD CONTROLS
+
+            document.addEventListener("keydown", (event) => {
+                if (reader.hidden || !currentBook) return;
+
+                if (event.key === "Escape") {
+                    closeButton.click();
+                }
+
+                if (event.key === "ArrowRight") {
+                    event.preventDefault();
+                    turnPage(currentPage + 1);
+                }
+
+                if (event.key === "ArrowLeft") {
+                    event.preventDefault();
+                    turnPage(currentPage - 1);
+                }
+            });
+        });
+    </script>
 
         <!-- SUCREMELLY — TRANSFORMATION INTERACTION -->
         <script>
