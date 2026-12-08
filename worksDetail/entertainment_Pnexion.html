@@ -12910,21 +12910,23 @@
                 }
 
 
-                /* Start Adventure */
+                /* Automatic Background Music */
 
-                if (startButton) {
+                function tryAutoPlay(event) {
 
-                    startButton.addEventListener("click", function () {
+                    if (event && toggleButton.contains(event.target)) return;
 
-                        if (!userSelectedSound && !soundEnabled) {
+                    if (!userSelectedSound && !soundEnabled) {
 
-                            enableSound();
+                        enableSound();
 
-                        }
-
-                    }, true);
+                    }
 
                 }
+
+                tryAutoPlay();
+
+                document.addEventListener("click", tryAutoPlay, true);
 
 
                 /* Sound Toggle */
