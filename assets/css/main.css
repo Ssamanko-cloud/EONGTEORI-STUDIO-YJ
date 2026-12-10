@@ -1,73 +1,76 @@
 @import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 
+/*--------------------------------------------------------------
+# Font Utility Classes
+--------------------------------------------------------------*/
 
-  .space-grotesk-ESY {
+.space-grotesk-ESY {
     font-family: "Space Grotesk", sans-serif;
     font-optical-sizing: auto;
     font-weight: 400;
     font-style: normal;
-  }
+}
 
-  .ibm-plex-kr-ESY {
+.ibm-plex-kr-ESY {
     font-family: "IBM Plex Sans KR", sans-serif;
     font-weight: 400;
     font-style: normal;
-  }
+}
 
 
-  /* Fonts */
+/*--------------------------------------------------------------
+# Global Variables
+--------------------------------------------------------------*/
 
-  /* Fonts */
-  :root {
+:root {
+
+    /* Fonts */
     --default-font: "IBM Plex Sans KR", sans-serif;
     --heading-font: "Space Grotesk", "IBM Plex Sans KR", sans-serif;
     --nav-font: "Space Grotesk", sans-serif;
-  }
 
-
-  /* Global Colors - The following color variables are used throughout the website. Updating them here will change the color scheme of the entire website */
-  :root { 
+    /* Global Colors */
     --background-color: #1C2235;
     --default-color: #EAE7ED;
     --heading-color: #F5EAF1;
     --accent-color: #E7A45C;
     --surface-color: #292F43;
     --contrast-color: #1C2235;
-  }
 
-  /* Nav Menu Colors - The following color variables are used specifically for the navigation menu. They are separate from the global colors to allow for more customization options */
-  :root {
+    /* Navigation Colors */
     --nav-color: #EAE7ED;
     --nav-hover-color: #E7A45C;
     --nav-mobile-background-color: #1C2235;
     --nav-dropdown-background-color: #292F43;
     --nav-dropdown-color: #EAE7ED;
     --nav-dropdown-hover-color: #E7A45C;
-  }
 
-  /* Color Presets - These classes override global colors when applied to any section or element, providing reuse of the sam color scheme. */
+    /* Smooth Scroll */
+    scroll-behavior: smooth;
 
-  .light-background {
+}
+
+
+/*--------------------------------------------------------------
+# Color Presets
+--------------------------------------------------------------*/
+
+.light-background {
     --background-color: #F4EFF2;
     --default-color: #444444;
     --heading-color: #50384D;
     --surface-color: #FFFFFF;
     --contrast-color: #1C2235;
-  }
+}
 
-  .dark-background {
+.dark-background {
     --background-color: #14192A;
     --default-color: #EAE7ED;
     --heading-color: #F5EAF1;
     --surface-color: #252C40;
     --contrast-color: #FFFFFF;
-  }
-
-  /* Smooth scroll */
-  :root {
-    scroll-behavior: smooth;
-  }
+}
 
   /*--------------------------------------------------------------
   # General Styling & Shared Classes
@@ -244,37 +247,27 @@
     z-index: 997;
   }
 
-  .header .logo {
-    line-height: 1;
-  }
+  /* Header Logo */
 
-  .header .logo img {
+.header .logo {
+    line-height: 1;
+    position: relative;
+    isolation: isolate;
+}
+
+.header .logo img {
     width: 190px;
     height: auto;
     max-height: 60px;
     object-fit: contain;
     margin-right: 3px;
-  }
 
-
-  /* Logo Outline - Milky Lemon White */
-  .header .logo img {
     filter:
-      drop-shadow(1px 0 0 rgba(255, 253, 235, 0.25))
-      drop-shadow(-1px 0 0 rgba(255, 253, 235, 0.25))
-      drop-shadow(0 1px 0 rgba(255, 253, 235, 0.25))
-      drop-shadow(0 -1px 0 rgba(255, 253, 235, 0.25));
-  }
-
-
-
-
-  /* EONGTEORI - Logo Glow */
-
-  .header .logo {
-    position: relative;
-    isolation: isolate;
-  }
+        drop-shadow(1px 0 0 rgba(255, 253, 235, 0.25))
+        drop-shadow(-1px 0 0 rgba(255, 253, 235, 0.25))
+        drop-shadow(0 1px 0 rgba(255, 253, 235, 0.25))
+        drop-shadow(0 -1px 0 rgba(255, 253, 235, 0.25));
+}
 
   .header .logo::before {
     content: "";
@@ -360,14 +353,12 @@
     }
   }
 
-  .scrolled .header {
-    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
-  }
-
-  /* Global Header on Scroll
+    /* Global Header on Scroll
   ------------------------------*/
+
   .scrolled .header {
-    --background-color: #1C2235;
+      --background-color: #1C2235;
+      box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
   }
 
   /*--------------------------------------------------------------
@@ -795,8 +786,6 @@
     max-width: 100%;
     height: auto;
     object-fit: contain;
-
-    filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.2));
   }
 
   /* Mobile */
@@ -866,7 +855,6 @@
     background-color: var(--accent-color);
     width: 40px;
     height: 40px;
-    border-radius: px;
     transition: all 0.4s;
   }
 
@@ -1121,14 +1109,19 @@
     display: none;
   }
 
-  /* 움직이는 배경 장식 */
+ /* 움직이는 배경 장식 */
+
   .esy-hero-deco {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-    filter: blur(35px);
-    animation: esyFloat 9s ease-in-out infinite alternate;
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(35px);
+      animation: esyFloat 9s ease-in-out infinite alternate;
+
+      /* Mouse Interaction */
+      transition: translate 0.35s ease-out;
+      will-change: translate;
   }
 
   .esy-deco-1 {
@@ -1254,10 +1247,14 @@
   }
 
   /* 움직임 최소화 설정*/
+  /* Reduced Motion */
+
   @media (prefers-reduced-motion: reduce) {
-    .esy-hero-deco {
-      animation: none;
-    }
+      .esy-hero-deco {
+          animation: none;
+          transition: none;
+          will-change: auto;
+      }
   }
 
 
@@ -1270,33 +1267,6 @@
       font-size: 18px;
     }
   }
-
-  /* ========================================
-    EONGTEORI - Mouse Interaction
-  ======================================== */
-
-  .esy-hero-deco {
-    position: absolute;
-    border-radius: 50%;
-    pointer-events: none;
-    z-index: 0;
-    filter: blur(35px);
-    animation: esyFloat 9s ease-in-out infinite alternate;
-
-    /* 마우스 반응 효과 */
-    transition: translate 0.35s ease-out;
-    will-change: translate;
-  }
-
-  /* 움직임 최소화 설정 */
-  @media (prefers-reduced-motion: reduce) {
-    .esy-hero-deco {
-      animation: none;
-      transition: none;
-      will-change: auto;
-    }
-  }
-
 
   /*--------------------------------------------------------------
   # About Section
@@ -1599,111 +1569,6 @@
   }
 
 
-
-
-/*--------------------------------------------------------------
-# Stats Section
---------------------------------------------------------------*/
-.stats .stats-item {
-  background-color: var(--surface-color);
-  box-shadow: 0px 0 30px rgba(0, 0, 0, 0.1);
-  padding: 30px;
-}
-
-.stats .stats-item i {
-  color: var(--accent-color);
-  font-size: 42px;
-  line-height: 0;
-  margin-right: 20px;
-}
-
-.stats .stats-item span {
-  color: var(--heading-color);
-  font-size: 36px;
-  display: block;
-  font-weight: 600;
-}
-
-.stats .stats-item p {
-  padding: 0;
-  margin: 0;
-  font-family: var(--heading-font);
-  font-size: 16px;
-}
-
-/*--------------------------------------------------------------
-# Services Section
---------------------------------------------------------------*/
-.services .img {
-  border-radius: 8px;
-  overflow: hidden;
-}
-
-.services .img img {
-  transition: 0.6s;
-}
-
-.services .details {
-  background: color-mix(in srgb, var(--surface-color), transparent 5%);
-  padding: 50px 30px;
-  margin: -100px 30px 0 30px;
-  transition: all ease-in-out 0.3s;
-  position: relative;
-  text-align: center;
-  border-radius: 8px;
-  box-shadow: 0px 0 25px rgba(0, 0, 0, 0.1);
-}
-
-.services .details .icon {
-  margin: 0;
-  width: 72px;
-  height: 72px;
-  background: var(--accent-color);
-  color: var(--contrast-color);
-  border: 6px solid var(--contrast-color);
-  border-radius: 50px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 20px;
-  font-size: 28px;
-  transition: ease-in-out 0.3s;
-  position: absolute;
-  top: -36px;
-  left: calc(50% - 36px);
-}
-
-.services .details h3 {
-  font-weight: 700;
-  margin: 10px 0 15px 0;
-  font-size: 22px;
-  transition: ease-in-out 0.3s;
-}
-
-.services .details p {
-  color: color-mix(in srgb, var(--default-color), transparent 10%);
-  line-height: 24px;
-  font-size: 14px;
-  margin-bottom: 0;
-}
-
-.services .service-item:hover .details h3 {
-  color: var(--accent-color);
-}
-
-.services .service-item:hover .details .icon {
-  background: var(--surface-color);
-  border: 2px solid var(--accent-color);
-}
-
-.services .service-item:hover .details .icon i {
-  color: var(--accent-color);
-}
-
-.services .service-item:hover .img img {
-  transform: scale(1.2);
-}
-
 /* ==========================================
    EONGTEORI STUDIO - EXPERTISE
 ========================================== */
@@ -1800,18 +1665,20 @@
 /* Film Frame */
 
 .esy-expertise .esy-reel-frame {
-  height: 100%;
-  min-height: 310px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  background: #292D42;
-  border: 1px solid #62546A;
-  border-radius: 3px;
-  transform-origin: center center;
-  transition: transform 0.55s ease,
-              border-color 0.35s ease,
-              background 0.35s ease;
+    position: relative;
+    isolation: isolate;
+    height: 100%;
+    min-height: 310px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    background: #292D42;
+    border: 1px solid #62546A;
+    border-radius: 3px;
+    transform-origin: center center;
+    transition: transform 0.55s ease,
+                border-color 0.35s ease,
+                background 0.35s ease;
 }
 
 .esy-expertise .esy-reel-slide-active .esy-reel-frame {
@@ -1820,11 +1687,6 @@
 }
 
 /* Soft Gradient Glow */
-
-.esy-expertise .esy-reel-frame {
-  position: relative;
-  isolation: isolate;
-}
 
 .esy-expertise .esy-reel-frame::before {
   content: "";
@@ -3831,120 +3693,6 @@
 }
 
 
-
-/*--------------------------------------------------------------
-# Portfolio Section
---------------------------------------------------------------*/
-.portfolio .portfolio-filters {
-  padding: 0;
-  margin: 0 auto 20px auto;
-  list-style: none;
-  text-align: center;
-}
-
-.portfolio .portfolio-filters li {
-  cursor: pointer;
-  display: inline-block;
-  padding: 0;
-  font-size: 18px;
-  font-weight: 500;
-  margin: 0 10px;
-  line-height: 1;
-  margin-bottom: 5px;
-  transition: all 0.3s ease-in-out;
-}
-
-.portfolio .portfolio-filters li:hover,
-.portfolio .portfolio-filters li.filter-active {
-  color: var(--accent-color);
-}
-
-.portfolio .portfolio-filters li:first-child {
-  margin-left: 0;
-}
-
-.portfolio .portfolio-filters li:last-child {
-  margin-right: 0;
-}
-
-@media (max-width: 575px) {
-  .portfolio .portfolio-filters li {
-    font-size: 14px;
-    margin: 0 5px;
-  }
-}
-
-.portfolio .portfolio-content {
-  position: relative;
-  overflow: hidden;
-}
-
-.portfolio .portfolio-content img {
-  transition: 0.3s;
-}
-
-.portfolio .portfolio-content .portfolio-info {
-  opacity: 0;
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  transition: all ease-in-out 0.3s;
-  background: rgba(0, 0, 0, 0.6);
-  padding: 15px;
-}
-
-.portfolio .portfolio-content .portfolio-info h4 {
-  font-size: 14px;
-  padding: 5px 10px;
-  font-weight: 400;
-  color: #ffffff;
-  display: inline-block;
-  background-color: var(--accent-color);
-}
-
-.portfolio .portfolio-content .portfolio-info p {
-  position: absolute;
-  bottom: 10px;
-  text-align: center;
-  display: inline-block;
-  left: 0;
-  right: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.8);
-}
-
-.portfolio .portfolio-content .portfolio-info .preview-link,
-.portfolio .portfolio-content .portfolio-info .details-link {
-  position: absolute;
-  left: calc(50% - 40px);
-  font-size: 26px;
-  top: calc(50% - 14px);
-  color: #fff;
-  transition: 0.3s;
-  line-height: 1.2;
-}
-
-.portfolio .portfolio-content .portfolio-info .preview-link:hover,
-.portfolio .portfolio-content .portfolio-info .details-link:hover {
-  color: var(--accent-color);
-}
-
-.portfolio .portfolio-content .portfolio-info .details-link {
-  left: 50%;
-  font-size: 34px;
-  line-height: 0;
-}
-
-.portfolio .portfolio-content:hover .portfolio-info {
-  opacity: 1;
-}
-
-.portfolio .portfolio-content:hover img {
-  transform: scale(1.1);
-}
-
-
 /* ==========================================
    EONGTEORI STUDIO
    WORKS SECTION
@@ -4058,135 +3806,163 @@
   margin-bottom: 0;
 }
 
-.esy-works-section .esy-works-card {
-  display: block;
-  color: inherit;
-  text-decoration: none;
+.esy-works-section .esy-works-card,
+.esy-allworks .esy-works-card {
+    display: block;
+    color: inherit;
+    text-decoration: none;
 }
 
-.esy-works-section .esy-works-image {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background-color: #303648;
-  border-radius: 3px;
+.esy-works-section .esy-works-image,
+.esy-allworks .esy-works-image {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 16 / 9;
+    background-color: #303648;
+    border-radius: 3px;
 }
 
-.esy-works-section .esy-works-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.55s ease;
+.esy-works-section .esy-works-image img,
+.esy-allworks .esy-works-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.55s ease;
 }
 
-.esy-works-section .esy-works-card:hover .esy-works-image img {
-  transform: scale(1.035);
+.esy-works-section .esy-works-card:hover .esy-works-image img,
+.esy-allworks .esy-works-card:hover .esy-works-image img {
+    transform: scale(1.035);
 }
 
 /* Hover Arrow */
-.esy-works-section .esy-works-arrow {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 40px;
-  height: 40px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background-color: #E7A45C;
-  color: #1C2235;
-  font-size: 18px;
-  opacity: 0;
-  transform: translateY(8px);
-  transition: opacity 0.3s ease,
-              transform 0.3s ease;
+
+.esy-works-section .esy-works-arrow,
+.esy-allworks .esy-works-arrow {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: #E7A45C;
+    color: #1C2235;
+    font-size: 18px;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.3s ease,
+                transform 0.3s ease;
 }
 
 .esy-works-section .esy-works-card:hover .esy-works-arrow,
-.esy-works-section .esy-works-card:focus-visible .esy-works-arrow {
-  opacity: 1;
-  transform: translateY(0);
+.esy-works-section .esy-works-card:focus-visible .esy-works-arrow,
+.esy-allworks .esy-works-card:hover .esy-works-arrow,
+.esy-allworks .esy-works-card:focus-visible .esy-works-arrow {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 /* Project Information */
-.esy-works-section .esy-works-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-  padding-top: 17px;
+
+.esy-works-section .esy-works-meta,
+.esy-allworks .esy-works-meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding-top: 17px;
 }
 
-.esy-works-section .esy-works-meta h3 {
-  margin: 0;
-  color: #F4EFF2;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -0.025em;
-  display: inline-block;
-  transition: transform 0.3s ease;
+.esy-works-section .esy-works-meta h3,
+.esy-allworks .esy-works-meta h3 {
+    margin: 0;
+    color: #F4EFF2;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    display: inline-block;
+    transition: transform 0.3s ease;
 }
 
-/* WORKS - Title Hover */
+/* Title Hover */
+
 .esy-works-section .esy-works-card:hover .esy-works-meta h3,
-.esy-works-section .esy-works-card:focus-visible .esy-works-meta h3 {
-  transform: translateX(8px);
+.esy-works-section .esy-works-card:focus-visible .esy-works-meta h3,
+.esy-allworks .esy-works-card:hover .esy-works-meta h3,
+.esy-allworks .esy-works-card:focus-visible .esy-works-meta h3 {
+    transform: translateX(8px);
 }
+
+/* INDEX Project Category */
 
 .esy-works-section .esy-works-meta span {
-  color: #AEB0BD;
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.07em;
+    color: #AEB0BD;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.07em;
 }
 
 /* Mobile */
+
 @media (max-width: 767px) {
-  .esy-works-section {
-    padding-top: 75px;
-    padding-bottom: 85px;
-  }
 
-  .esy-works-section .esy-works-filters {
-    justify-content: flex-start;
-    gap: 8px 20px;
-    margin-bottom: 35px;
-  }
+    .esy-works-section {
+        padding-top: 75px;
+        padding-bottom: 85px;
+    }
 
-  .esy-works-section .esy-works-filters li {
-    font-size: 11px;
-  }
+    .esy-works-section .esy-works-filters {
+        justify-content: flex-start;
+        gap: 8px 20px;
+        margin-bottom: 35px;
+    }
 
-  .esy-works-section .esy-works-meta h3 {
-    font-size: 19px;
-  }
+    .esy-works-section .esy-works-filters li {
+        font-size: 11px;
+    }
 
-  .esy-works-section .esy-works-arrow {
-    opacity: 1;
-    transform: none;
-    width: 34px;
-    height: 34px;
-  }
+    .esy-works-section .esy-works-meta h3,
+    .esy-allworks .esy-works-meta h3 {
+        font-size: 19px;
+    }
+
+    .esy-works-section .esy-works-arrow,
+    .esy-allworks .esy-works-arrow {
+        opacity: 1;
+        transform: none;
+        width: 34px;
+        height: 34px;
+    }
+
 }
 
 /* Reduced Motion */
+
 @media (prefers-reduced-motion: reduce) {
-  .esy-works-section .esy-works-image img,
-  .esy-works-section .esy-works-arrow,
-  .esy-works-section .esy-works-meta h3 {
-    transition: none;
-  }
 
-  .esy-works-section .esy-works-card:hover .esy-works-meta h3,
-  .esy-works-section .esy-works-card:focus-visible .esy-works-meta h3 {
-    transform: none;
-  }
+    .esy-works-section .esy-works-image img,
+    .esy-works-section .esy-works-arrow,
+    .esy-works-section .esy-works-meta h3,
+    .esy-allworks .esy-works-image img,
+    .esy-allworks .esy-works-arrow,
+    .esy-allworks .esy-works-meta h3 {
+        transition: none;
+    }
+
+    .esy-works-section .esy-works-card:hover .esy-works-meta h3,
+    .esy-works-section .esy-works-card:focus-visible .esy-works-meta h3,
+    .esy-allworks .esy-works-card:hover .esy-works-meta h3,
+    .esy-allworks .esy-works-card:focus-visible .esy-works-meta h3 {
+        transform: none;
+    }
+
 }
-
 
 /* ==========================================
    EONGTEORI STUDIO
@@ -4271,94 +4047,6 @@
   row-gap: 45px;
 }
 
-/* PROJECT CARD */
-
-.esy-allworks .esy-works-card {
-  display: block;
-  color: inherit;
-  text-decoration: none;
-}
-
-/* IMAGE */
-
-.esy-allworks .esy-works-image {
-  position: relative;
-  overflow: hidden;
-  aspect-ratio: 16 / 9;
-  background-color: #303648;
-  border-radius: 3px;
-}
-
-.esy-allworks .esy-works-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .55s ease;
-}
-
-.esy-allworks .esy-works-card:hover .esy-works-image img {
-  transform: scale(1.035);
-}
-
-/* HOVER ARROW */
-
-.esy-allworks .esy-works-arrow {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: 40px;
-  height: 40px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  border-radius: 50%;
-  background-color: #E7A45C;
-  color: #1C2235;
-  font-size: 18px;
-
-  opacity: 0;
-  transform: translateY(8px);
-
-  transition: opacity .3s ease,
-              transform .3s ease;
-}
-
-.esy-allworks .esy-works-card:hover .esy-works-arrow,
-.esy-allworks .esy-works-card:focus-visible .esy-works-arrow {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* PROJECT INFORMATION */
-
-.esy-allworks .esy-works-meta {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 7px;
-  padding-top: 17px;
-}
-
-.esy-allworks .esy-works-meta h3 {
-  display: inline-block;
-  margin: 0;
-
-  font-family: "Space Grotesk", sans-serif;
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -.025em;
-  color: #F4EFF2;
-
-  transition: transform .3s ease;
-}
-
-.esy-allworks .esy-works-card:hover .esy-works-meta h3,
-.esy-allworks .esy-works-card:focus-visible .esy-works-meta h3 {
-  transform: translateX(8px);
-}
 
 /* PROJECT CATEGORY */
 
@@ -4437,17 +4125,6 @@
     row-gap: 35px;
   }
 
-  .esy-allworks .esy-works-meta h3 {
-    font-size: 19px;
-  }
-
-  .esy-allworks .esy-works-arrow {
-    opacity: 1;
-    transform: none;
-    width: 34px;
-    height: 34px;
-  }
-
 }
 
 /* ==========================================
@@ -4467,167 +4144,6 @@
     transform: none;
   }
 
-}
-
-
-
-
-/*--------------------------------------------------------------
-# Team Section
---------------------------------------------------------------*/
-.team .member {
-  position: relative;
-}
-
-.team .member .pic {
-  overflow: hidden;
-  margin-bottom: 50px;
-}
-
-.team .member .member-info {
-  background-color: var(--surface-color);
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
-  box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
-  position: absolute;
-  bottom: -50px;
-  left: 20px;
-  right: 20px;
-  padding: 20px 15px;
-  overflow: hidden;
-  transition: 0.5s;
-}
-
-.team .member h4 {
-  font-weight: 700;
-  margin-bottom: 10px;
-  font-size: 16px;
-  position: relative;
-  padding-bottom: 10px;
-}
-
-.team .member h4::after {
-  content: "";
-  position: absolute;
-  display: block;
-  width: 50px;
-  height: 1px;
-  background: color-mix(in srgb, var(--default-color), transparent 60%);
-  bottom: 0;
-  left: 0;
-}
-
-.team .member span {
-  font-style: italic;
-  display: block;
-  font-size: 13px;
-}
-
-.team .member .social {
-  position: absolute;
-  right: 15px;
-  bottom: 15px;
-}
-
-.team .member .social a {
-  transition: color 0.3s;
-  color: color-mix(in srgb, var(--default-color), transparent 70%);
-}
-
-.team .member .social a:hover {
-  color: var(--accent-color);
-}
-
-.team .member .social i {
-  font-size: 16px;
-  margin: 0 2px;
-}
-
-/*--------------------------------------------------------------
-# Contact Section
---------------------------------------------------------------*/
-.contact .info-item {
-  background-color: var(--surface-color);
-  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
-  padding: 24px 0 30px 0;
-}
-
-.contact .info-item i {
-  font-size: 20px;
-  color: var(--accent-color);
-  width: 56px;
-  height: 56px;
-  font-size: 24px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  border-radius: 4px;
-  transition: all 0.3s ease-in-out;
-  border-radius: 50%;
-  border: 2px dotted color-mix(in srgb, var(--accent-color), transparent 40%);
-}
-
-.contact .info-item h3 {
-  font-size: 20px;
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
-  font-size: 18px;
-  font-weight: 700;
-  margin: 10px 0;
-}
-
-.contact .info-item p {
-  padding: 0;
-  margin-bottom: 0;
-  font-size: 14px;
-}
-
-.contact .php-email-form {
-  background-color: var(--surface-color);
-  box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
-  height: 100%;
-  padding: 30px;
-}
-
-@media (max-width: 575px) {
-  .contact .php-email-form {
-    padding: 20px;
-  }
-}
-
-.contact .php-email-form input[type=text],
-.contact .php-email-form input[type=email],
-.contact .php-email-form textarea {
-  font-size: 14px;
-  padding: 10px 15px;
-  box-shadow: none;
-  border-radius: 0;
-  color: var(--default-color);
-  background-color: var(--surface-color);
-  border-color: color-mix(in srgb, var(--default-color), transparent 80%);
-}
-
-.contact .php-email-form input[type=text]:focus,
-.contact .php-email-form input[type=email]:focus,
-.contact .php-email-form textarea:focus {
-  border-color: var(--accent-color);
-}
-
-.contact .php-email-form input[type=text]::placeholder,
-.contact .php-email-form input[type=email]::placeholder,
-.contact .php-email-form textarea::placeholder {
-  color: color-mix(in srgb, var(--default-color), transparent 70%);
-}
-
-.contact .php-email-form button[type=submit] {
-  color: var(--contrast-color);
-  background: var(--accent-color);
-  border: 0;
-  padding: 10px 30px;
-  transition: 0.4s;
-  border-radius: 50px;
-}
-
-.contact .php-email-form button[type=submit]:hover {
-  background: color-mix(in srgb, var(--accent-color), transparent 20%);
 }
 
 
@@ -4867,73 +4383,6 @@
   color: color-mix(in srgb, var(--default-color), transparent 30%);
 }
 
-/*--------------------------------------------------------------
-# Service Details Section
---------------------------------------------------------------*/
-.service-details .services-list {
-  background-color: var(--surface-color);
-  padding: 10px 30px;
-  border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
-  margin-bottom: 20px;
-}
-
-.service-details .services-list a {
-  display: block;
-  line-height: 1;
-  padding: 8px 0 8px 15px;
-  border-left: 3px solid color-mix(in srgb, var(--default-color), transparent 70%);
-  margin: 20px 0;
-  color: color-mix(in srgb, var(--default-color), transparent 20%);
-  transition: 0.3s;
-}
-
-.service-details .services-list a.active {
-  color: var(--heading-color);
-  font-weight: 700;
-  border-color: var(--accent-color);
-}
-
-.service-details .services-list a:hover {
-  border-color: var(--accent-color);
-}
-
-.service-details .services-img {
-  margin-bottom: 20px;
-}
-
-.service-details h3 {
-  font-size: 26px;
-  font-weight: 700;
-}
-
-.service-details h4 {
-  font-size: 20px;
-  font-weight: 700;
-}
-
-.service-details p {
-  font-size: 15px;
-}
-
-.service-details ul {
-  list-style: none;
-  padding: 0;
-  font-size: 15px;
-}
-
-.service-details ul li {
-  padding: 5px 0;
-  display: flex;
-  align-items: center;
-}
-
-.service-details ul i {
-  font-size: 20px;
-  margin-right: 8px;
-  color: var(--accent-color);
-}
-
-
 /* EONGTEORI STUDIO - Mobile Header */
 
 @media (max-width: 1199px) {
@@ -4941,9 +4390,6 @@
     display: none;
   }
 }
-
-
-
 
 /* ==========================================
    SAGYE DETAIL — 01. THE QUESTION
@@ -5312,7 +4758,6 @@
 
 .esy-sagye-visual {
   background-color: #F5F1E9;
-  padding: 95px 0 110px;
   padding: 75px 0 65px;
   color: #252525;
 }
@@ -5668,13 +5113,9 @@
 }
 
 .esy-sagye-film-player {
-  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
-  background-color: #101522;
-  overflow: hidden;
 }
-
 .esy-sagye-film-player video {
   display: block;
   width: 100%;
@@ -7945,10 +7386,6 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    width: min(100%, 340px);
-    padding: 0 0 20px;
-    border: 1px solid rgba(36, 36, 36, 0.25);
-    background: #FAF8F2;
     color: #242424;
     text-decoration: none;
     overflow: hidden;
@@ -8116,10 +7553,6 @@
 
 @media (max-width: 991px) {
 
-    .esy-kc-question-actions {
-        gap: 22px;
-    }
-
     .esy-kc-film-shortcut {
         width: min(100%, 300px);
         padding-bottom: 16px;
@@ -8137,10 +7570,6 @@
 
 @media (max-width: 767px) {
 
-    .esy-kc-question-actions {
-        gap: 18px;
-    }
-
     .esy-kc-film-shortcut {
         width: min(100%, 260px);
         padding-bottom: 14px;
@@ -8157,10 +7586,6 @@
 
     .esy-kc-shortcut-title i {
         font-size: 17px;
-    }
-
-    .esy-kc-shortcut-desc {
-        font-size: 11px;
     }
 
 }
@@ -9218,21 +8643,9 @@
       display: none;
   }
 
-  .esy-ready-reveal.is-opened .esy-ready-reveal-result {
-      display: grid;
-      animation: readyRevealIn 0.9s ease forwards;
-  }
-
-  @keyframes readyRevealIn {
-      from {
-          opacity: 0;
-          transform: translateY(40px);
-      }
-      to {
-          opacity: 1;
-          transform: translateY(0);
-      }
-  }
+.esy-ready-reveal.is-opened .esy-ready-reveal-result {
+    display: grid;
+}
 
   /* BRAND */
   .esy-ready-reveal-brand {
@@ -10112,14 +9525,13 @@
     z-index: 5;
   }
 
-  .esy-ready-brand-dot {
+ .esy-ready-brand-dot {
     position: absolute;
     inset: 0;
     background: var(--rb-yellow);
     border-radius: 50%;
-    box-shadow: 0 0 24px rgba(255,216,90,.25);
     opacity: 0;
-  }
+}
 
   .esy-ready-brand-signal-ring {
     position: absolute;
@@ -10218,8 +9630,7 @@
     min-height: 390px;
     padding: 45px;
     border-radius: 25px;
-    transition: background-color .5s ease, color .5s ease;
-  }
+}
 
   .esy-ready-brand-color-role {
     font-size: 12px;
@@ -10329,10 +9740,6 @@
 
   .esy-ready-brand-voice-line.line-1 {
     color: var(--rb-cocoa);
-  }
-
-  .esy-ready-brand-voice-line.line-2 {
-    color: #C99D1E;
   }
 
   .esy-ready-brand-voice-korean {
@@ -10843,10 +10250,6 @@
       padding: 0 12px;
       font-size: 9px;
       letter-spacing: .3px;
-    }
-
-    .esy-ready-prototype-frame {
-      height: 620px;
     }
 
     .esy-ready-prototype-footer {
@@ -15483,7 +14886,6 @@
 
   .esy-onboard-behind-process {
     gap: 30px;
-    margin-top: 100px;
   }
 
   .esy-onboard-behind-process-copy {
@@ -15503,7 +14905,6 @@
 @media (max-width: 768px) {
 
   .esy-onboard-behind-process {
-    grid-template-columns: 1fr;
     gap: 65px;
     margin-top: 80px;
   }
@@ -21104,7 +20505,6 @@
 ========================================== */
 
 .esy-eclyra-credits {
-  background-color: #A5B8D4;
   padding: 105px 0 115px;
 }
 
@@ -21136,7 +20536,6 @@
   font-size: 12px;
   font-weight: 600;
   letter-spacing: .12em;
-  color: #365C8C;
 }
 
 /* CREDIT CONTENT */
@@ -21149,7 +20548,6 @@
   font-weight: 400;
   line-height: 1.9;
   letter-spacing: -.01em;
-  color: #263B58;
   overflow-wrap: break-word;
 }
 
@@ -21201,13 +20599,11 @@
 
 }
 
-
 /* ==========================================
    ECLYRA — FINAL FILM
 ========================================== */
 
 .esy-eclyra-final {
-  background-color: #484064;
   padding: 120px 0 135px;
 }
 
@@ -21226,7 +20622,6 @@
   font-size: 13px;
   font-weight: 600;
   letter-spacing: .16em;
-  color: #D4B8E9;
 }
 
 .esy-eclyra-final-heading h2 {
@@ -21236,7 +20631,6 @@
   font-size: clamp(38px, 4.5vw, 60px);
   font-weight: 600;
   letter-spacing: -.045em;
-  color: #FFFFFF;
 }
 
 .esy-eclyra-final-heading p {
@@ -21246,7 +20640,6 @@
   font-size: 13px;
   font-weight: 500;
   letter-spacing: .14em;
-  color: #D4B8E9;
 }
 
 /* VIDEO */
@@ -25124,7 +24517,6 @@
   justify-content: center;
 
   width: 100%;
-  min-height: 100svh;
   padding: 120px 32px;
 
   overflow: hidden;
@@ -25407,9 +24799,7 @@
 
 /* THE QUESTION 영역 높이 축소 */
 .esy-sucremelly-question {
-  min-height: 75svh;
   padding-top: 55px;
-  padding-bottom: 75px;
 }
 
 /* 태블릿 */
@@ -25455,7 +24845,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100svh;
   padding: 110px 32px 130px;
   overflow: hidden;
 }
@@ -36440,11 +35829,6 @@ body.esy-menu-viewer-open {
   visibility: hidden;
 }
 
-.esy-menu-book.is-cover-finished
-.esy-menu-page-left {
-  visibility: visible;
-}
-
 /* ==================================================
    PAPER DESIGN
 ================================================== */
@@ -41865,11 +41249,6 @@ body.esy-collections-viewer-open {
 .esy-centerview-music-preview
 .esy-centerview-media-placeholder i {
     color: #83BCA5;
-}
-
-.esy-centerview-music-preview audio {
-    width: min(90%, 600px);
-    margin-bottom: 30px;
 }
 
 /* Process Information */
@@ -48268,7 +47647,6 @@ body.esy-collections-viewer-open {
 
 .esy-tomorrow-question-content {
     position: relative;
-    width: 58%;
     padding: 50px 0 100px;
     text-align: center;
     z-index: 3;
@@ -48286,7 +47664,6 @@ body.esy-collections-viewer-open {
 .esy-tomorrow-question-title {
     margin: 0;
     color: var(--tomorrow-dark);
-    font-size: clamp(28px, 3.4vw, 58px);
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.055em;
@@ -48297,11 +47674,8 @@ body.esy-collections-viewer-open {
 }
 
 .esy-tomorrow-question-power {
-    margin: 10px 0;
-    font-size: clamp(38px, 4.8vw, 78px);
     font-style: italic;
     font-weight: 700;
-    white-space: nowrap;
 }
 
 .esy-tomorrow-text-time {
@@ -74485,6 +73859,8 @@ body.esy-collections-viewer-open {
 
 }
 
+
+
 /* ==================================================
    S2U INTRO
 ================================================== */
@@ -77234,7 +76610,6 @@ body.esy-collections-viewer-open {
   display: grid;
   flex: 1;
   grid-template-columns: 1fr 1fr;
-  align-items: center;
   gap: 5%;
 
   width: 100%;
@@ -77243,11 +76618,9 @@ body.esy-collections-viewer-open {
   margin: 0 auto;
 }
 
-
 /* FULL BODY VISUAL */
 
 .esy-s2u-artists-profile-visual {
-  position: relative;
   isolation: isolate;
 
   display: flex;
@@ -77409,16 +76782,12 @@ body.esy-collections-viewer-open {
 .esy-s2u-artists-profile-data {
   display: flex;
   flex-direction: column;
-  gap: 18px;
 
   width: 100%;
 }
 
 .esy-s2u-artists-profile-data-row {
   display: grid;
-  grid-template-columns: 145px 1fr;
-  align-items: center;
-  gap: 12px;
 }
 
 .esy-s2u-artists-profile-data-row > span {
@@ -77433,7 +76802,6 @@ body.esy-collections-viewer-open {
   color: var(--s2u-artists-text);
 
   font-size: 14px;
-  font-weight: 600;
   letter-spacing: .04em;
 }
 
@@ -77896,9 +77264,6 @@ body.esy-collections-viewer-open {
     margin-top: 12px;
   }
 
-  .esy-s2u-artists-profile-data {
-    gap: 15px;
-  }
 
   .esy-s2u-artists-profile-data-row {
     grid-template-columns: 120px 1fr;
@@ -94165,9 +93530,7 @@ body.esy-collections-viewer-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: clamp(20px, 4vw, 65px);
   width: 100%;
-  max-width: 750px;
 }
 
 .esy-studio-eye {
@@ -94175,51 +93538,18 @@ body.esy-collections-viewer-open {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44%;
-  max-width: 320px;
-  aspect-ratio: 1.65 / 1;
-  border: 2px solid var(--studio-ink);
-  border-radius: 50%;
-  overflow: hidden;
   transform-origin: center;
   will-change: transform;
 }
 
 .esy-studio-eye-pupil {
   position: relative;
-  width: 44%;
-  aspect-ratio: 1;
   flex-shrink: 0;
   border-radius: 50%;
-  background: var(--studio-ink);
   transform: translate3d(0, 0, 0);
   will-change: transform;
 }
 
-.esy-studio-eye-pupil::after {
-  content: "";
-  position: absolute;
-  top: 19%;
-  right: 20%;
-  width: 19%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--studio-paper);
-}
-
-.esy-studio-eyes.is-blinking .esy-studio-eye {
-  animation: esyStudioBlink 0.38s ease-in-out;
-}
-
-@keyframes esyStudioBlink {
-  0%, 100% {
-    transform: scaleY(1);
-  }
-
-  48%, 52% {
-    transform: scaleY(0.035);
-  }
-}
 
 /* OBSERVER COPY */
 
@@ -99289,12 +98619,10 @@ body.esy-collections-viewer-open {
     display: grid;
     align-items: center;
     justify-items: center;
-    min-height: clamp(560px, 76svh, 850px);
     padding: 65px 0;
     text-align: center;
     isolation: isolate;
 }
-
 .esy-studio-ending-opening,
 .esy-studio-ending-symbol-wrap,
 .esy-studio-ending-message,
@@ -99307,8 +98635,6 @@ body.esy-collections-viewer-open {
 /* OPENING COPY */
 
 .esy-studio-ending-opening {
-    align-self: start;
-    padding-top: 10px;
     transition:
         opacity 0.7s ease,
         transform 0.7s ease;
@@ -99348,7 +98674,6 @@ body.esy-collections-viewer-open {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 280px;
     pointer-events: none;
     transition:
         opacity 0.8s ease,
@@ -99486,9 +98811,7 @@ body.esy-collections-viewer-open {
 ================================================== */
 
 .esy-studio-ending-message {
-    align-self: end;
     min-height: 105px;
-    padding-bottom: 10px;
     transition:
         opacity 0.5s ease,
         transform 0.5s ease;
@@ -99747,10 +99070,6 @@ body.esy-collections-viewer-open {
         padding: 35px 0;
     }
 
-    .esy-studio-ending-opening {
-        padding-top: 5px;
-    }
-
     .esy-studio-ending-opening-label {
         font-size: 9px;
     }
@@ -99765,17 +99084,12 @@ body.esy-collections-viewer-open {
         font-size: 15px;
     }
 
-    .esy-studio-ending-symbol-wrap {
-        min-height: 200px;
-    }
-
     .esy-studio-ending-symbol {
         font-size: clamp(140px, 48vw, 230px);
     }
 
     .esy-studio-ending-message {
         min-height: 90px;
-        padding-bottom: 5px;
     }
 
     .esy-studio-ending-message-title {
@@ -100391,6 +99705,146 @@ body.esy-collections-viewer-open {
 
     #behind-the-film .esy-tomorrow-film-behind-editing-grid {
         gap: 16px;
+    }
+
+}
+
+/* ==================================================
+   EONGTEORI ENTERTAINMENT : MUSIC QUICK ACCESS
+================================================== */
+
+.esy-ent-intro-music {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 28px;
+    pointer-events: auto;
+}
+
+.esy-ent-intro-music-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    color: #091228;
+    opacity: 0.65;
+}
+
+.esy-ent-intro-music-links {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    pointer-events: auto;
+}
+
+.esy-ent-intro-music-link {
+    position: relative;
+    z-index: 11;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    min-height: 48px;
+    padding: 12px 20px;
+    border: 1px solid var(--music-color);
+    border-radius: 4px;
+    background: transparent;
+    color: #091228;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-decoration: none;
+    cursor: pointer;
+    pointer-events: auto;
+    transition:
+        background-color 0.25s ease,
+        color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.esy-ent-intro-music-s2u {
+    --music-color: #f84987;
+}
+
+.esy-ent-intro-music-pnexion {
+    --music-color: #1488f1;
+}
+
+.esy-ent-intro-music-link .bi-headphones {
+    color: var(--music-color);
+    font-size: 18px;
+    transition: color 0.25s ease;
+}
+
+.esy-ent-intro-music-link .bi-arrow-up-right {
+    font-size: 11px;
+    margin-left: 8px;
+}
+
+.esy-ent-intro-music-link:hover {
+    background-color: var(--music-color);
+    color: #091228;
+    transform: translateY(-3px);
+}
+
+.esy-ent-intro-music-link:hover .bi-headphones {
+    color: #091228;
+}
+
+.esy-ent-intro-music-link:focus-visible {
+    outline: 2px solid #fafafa;
+    outline-offset: 4px;
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    .esy-ent-intro-music {
+        margin-top: 20px;
+        gap: 10px;
+    }
+
+    .esy-ent-intro-music-label {
+        font-size: 10px;
+    }
+
+    .esy-ent-intro-music-links {
+        gap: 8px;
+    }
+
+    .esy-ent-intro-music-link {
+        min-height: 44px;
+        padding: 10px 14px;
+        font-size: 12px;
+        gap: 8px;
+    }
+
+    .esy-ent-intro-music-link .bi-headphones {
+        font-size: 15px;
+    }
+
+    .esy-ent-intro-music-link .bi-arrow-up-right {
+        margin-left: 2px;
+        font-size: 10px;
+    }
+
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .esy-ent-intro-music-link,
+    .esy-ent-intro-music-link .bi-headphones {
+        transition: none;
+    }
+
+    .esy-ent-intro-music-link:hover {
+        transform: none;
     }
 
 }

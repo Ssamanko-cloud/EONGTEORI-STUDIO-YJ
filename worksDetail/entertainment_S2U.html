@@ -4,13 +4,11 @@
     <head>
         <meta charset="utf-8">
         <meta name="author" content="Yunjung Yang in EONGTEORI STUDIO">
-        <meta name="description" content="EONGTEORI ENTERTAINMENT is an AI-assisted creative entertainment label exploring original artist IP, music production, visual identity, and game-inspired storytelling through S2U and P:NEXION.">
-        <meta name="keywords" content="EONGTEORI STUDIO, EONGTEORI ENTERTAINMENT, Portfolio, AI Music, Artist IP, Virtual Idol, K-pop, Branding, Visual Identity, Game Concept, Creative Direction, S2U, P:NEXION">
+        <meta name="description" content="학원 청춘 연애 비주얼 노벨을 콘셉트로 한 4인조 가상 걸그룹 S2U의 세계관, 캐릭터, 아티스트 아이덴티티 및 음악 콘텐츠 기획 프로젝트입니다.">        
         <meta name="robots" content="noindex, nofollow">
-        <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
         <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <title>EONGTEORI ENTERTAINMENT | EONGTEORI STUDIO</title>
+        <title>S2U — ARTIST DESIGN | EONGTEORI STUDIO</title>
 
         <!-- Favicons -->
         <link href="../assets/img/ESY-favicon.png" rel="icon">
@@ -19,7 +17,6 @@
         <!-- Fonts -->
         <link href="https://fonts.googleapis.com" rel="preconnect">
         <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
         <!-- Vendor CSS Files -->
         <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -5513,22 +5510,21 @@
 
                 album: {
 
-                published: false,
+                    published: true,
 
-                url: ""
+                    url: "https://www.youtube.com/watch?v=Ctpq4GqyM94"
 
                 },
 
                 video: {
 
-                published: false,
+                    published: false,
 
-                url: ""
+                    url: ""
 
                 }
 
             };
-
 
             /* ========================================
                 ELEMENTS
@@ -5618,7 +5614,7 @@
             let transitionTimer = null;
 
 
-            /* ========================================
+           /* ========================================
                 YOUTUBE URL VALIDATION
             ======================================== */
 
@@ -5627,72 +5623,76 @@
                 const playlist = youtubePlaylists[type];
 
                 if (
-                !playlist ||
-                !playlist.published ||
-                !playlist.url
-                ) {
-
-                return null;
-
-                }
-
-                try {
-
-                const url = new URL(
-                    playlist.url.trim()
-                );
-
-                const allowedHosts = [
-
-                    "youtube.com",
-
-                    "www.youtube.com",
-
-                    "m.youtube.com",
-
-                    "music.youtube.com"
-
-                ];
-
-                const playlistId =
-                    url.searchParams.get("list");
-
-                if (
-
-                    url.protocol !== "https:" ||
-
-                    !allowedHosts.includes(
-                    url.hostname
-                    ) ||
-
-                    url.pathname !== "/playlist" ||
-
-                    !playlistId ||
-
-                    !playlistId.trim() ||
-
-                    url.username ||
-
-                    url.password ||
-
-                    url.port
-
+                    !playlist ||
+                    !playlist.published ||
+                    !playlist.url
                 ) {
 
                     return null;
 
                 }
 
-                return url.href;
+                try {
+
+                    const url = new URL(
+                        playlist.url.trim()
+                    );
+
+                    const allowedHosts = [
+
+                        "youtube.com",
+
+                        "www.youtube.com",
+
+                        "m.youtube.com",
+
+                        "music.youtube.com"
+
+                    ];
+
+                    const playlistId =
+                        url.searchParams.get("list");
+
+                    const videoId =
+                        url.searchParams.get("v");
+
+                    const isPlaylist =
+                        url.pathname === "/playlist" &&
+                        Boolean(playlistId && playlistId.trim());
+
+                    const isVideo =
+                        url.pathname === "/watch" &&
+                        /^[A-Za-z0-9_-]{11}$/.test(videoId || "");
+
+                    if (
+
+                        url.protocol !== "https:" ||
+
+                        !allowedHosts.includes(url.hostname) ||
+
+                        !(isPlaylist || isVideo) ||
+
+                        url.username ||
+
+                        url.password ||
+
+                        url.port
+
+                    ) {
+
+                        return null;
+
+                    }
+
+                    return url.href;
 
                 } catch (error) {
 
-                return null;
+                    return null;
 
                 }
 
             }
-
 
             /* ========================================
                 HEADER HEIGHT

@@ -4,13 +4,11 @@
 <head>
     <meta charset="utf-8">
     <meta name="author" content="Yunjung Yang in EONGTEORI STUDIO">
-    <meta name="description" content="P:NEXION is a four-member virtual boy group developed by EONGTEORI ENTERTAINMENT, featuring original character design, artist identity, and a youth street open-world adventure concept.">
-    <meta name="keywords" content="EONGTEORI STUDIO, EONGTEORI ENTERTAINMENT, P:NEXION, P:LINK, Virtual Idol, K-pop, Boy Group, Artist IP, Character Design, AI Music, Open World, Game Concept, Portfolio">
+    <meta name="description" content="청춘 스트릿 오픈월드 어드벤처를 콘셉트로 한 4인조 가상 보이그룹 P:NEXION의 세계관, 캐릭터, 아티스트 아이덴티티 및 음악 콘텐츠 기획 프로젝트입니다.">
     <meta name="robots" content="noindex, nofollow">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
 
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>P:NEXION - ARTIST DESIGN | EONGTEORI STUDIO</title>
+    <title>P:NEXION — ARTIST DESIGN | EONGTEORI STUDIO</title>
 
     <!-- Favicons -->
     <link href="../assets/img/ESY-favicon.png" rel="icon">
@@ -19,7 +17,6 @@
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
     <!-- Vendor CSS Files -->
     <link href="../assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
@@ -10130,20 +10127,19 @@
 
             /* ======================================================
             YOUTUBE PLAYLIST SETTINGS
-            추후 유튜브 재생목록 주소 등록
             ====================================================== */
 
             const youtubePlaylists = {
 
-            album: {
-                published: false,
-                url: ""
-            },
+                album: {
+                    published: true,
+                    url: "https://www.youtube.com/watch?v=gOFOTkNVwhU"
+                },
 
-            video: {
-                published: false,
-                url: ""
-            }
+                video: {
+                    published: false,
+                    url: ""
+                }
 
             };
 
@@ -10328,53 +10324,60 @@
 
             }
 
-
             /* ======================================================
             YOUTUBE URL VALIDATION
             ====================================================== */
 
             function getPlaylistURL(type) {
 
-            const config = youtubePlaylists[type];
+                const config = youtubePlaylists[type];
 
-            if (
-                !config ||
-                !config.published ||
-                typeof config.url !== "string" ||
-                !config.url.trim()
-            ) {
+                if (
+                    !config ||
+                    !config.published ||
+                    typeof config.url !== "string" ||
+                    !config.url.trim()
+                ) {
 
-                return null;
+                    return null;
+
+                }
+
+                try {
+
+                    const url = new URL(config.url.trim());
+
+                    const allowedHosts = [
+                        "youtube.com",
+                        "www.youtube.com",
+                        "m.youtube.com",
+                        "music.youtube.com"
+                    ];
+
+                    const isPlaylist =
+                        url.pathname === "/playlist" &&
+                        Boolean(url.searchParams.get("list"));
+
+                    const isVideo =
+                        url.pathname === "/watch" &&
+                        /^[A-Za-z0-9_-]{11}$/.test(
+                            url.searchParams.get("v") || ""
+                        );
+
+                    const isValid =
+                        url.protocol === "https:" &&
+                        allowedHosts.includes(url.hostname) &&
+                        (isPlaylist || isVideo);
+
+                    return isValid ? url.href : null;
+
+                } catch (error) {
+
+                    return null;
+
+                }
 
             }
-
-            try {
-
-                const url = new URL(config.url.trim());
-
-                const allowedHosts = [
-                "youtube.com",
-                "www.youtube.com",
-                "m.youtube.com",
-                "music.youtube.com"
-                ];
-
-                const isValid =
-                url.protocol === "https:" &&
-                allowedHosts.includes(url.hostname) &&
-                url.pathname === "/playlist" &&
-                Boolean(url.searchParams.get("list"));
-
-                return isValid ? url.href : null;
-
-            } catch (error) {
-
-                return null;
-
-            }
-
-            }
-
 
             /* ======================================================
             GET EXISTING QUEST STATE
